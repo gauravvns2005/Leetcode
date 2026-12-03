@@ -11,37 +11,38 @@
 class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        int count = 0;      // node count karenge 
+        int count = 0;
         ListNode* temp = head;
 
-        while(temp != NULL)
-        {
+        if(head->next == NULL){
+            return NULL;
+        }
+
+        while(temp != NULL){
             count++;
             temp = temp->next;
         }
 
-        count -= n;     // total node me se n node remove kare denge
-
-        if(count == 0)
-        {
+        count = count-n;
+        
+        if(count == 0){
             ListNode* del = head;
-            head= head->next;
+            head = head->next;
             delete del;
             return head;
         }
 
-        ListNode* curr = head;
         ListNode* prev = NULL;
+        ListNode* curr = head;
 
-        while(count--)
-        {
+        while(count--){
             prev = curr;
             curr = curr->next;
+          
         }
 
         prev->next = curr->next;
         delete curr;
-
         return head;
     }
 };
